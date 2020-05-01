@@ -1,1 +1,3 @@
-Welcome to the my-make-things wiki!
+# Welcome to the my-make-things wiki!
+
+This is the wiki for for my `make` project. Not much here yet but there will be soon enough. Well, I hope so...
