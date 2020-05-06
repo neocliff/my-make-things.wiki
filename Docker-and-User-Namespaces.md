@@ -1,6 +1,6 @@
 # Overview
 
-Docker implements user namespaces (sometimes called "userns") as a security measure. It allows applications within containers to be "jailed" in a way that limits their effects outside the container. In particular, namespaces can be used to segregate the host's superuser (root whose UID is always 0) from the container's superuser. Namespaces remap the UID:GID inside the container to different UID:GID outside the container. This means the container's root superuser (UID 0) is mapped to a non-privileged user outside the container. Because the normal namespace mapping generates container UID's and GID's above 65365, they are mapped out of the normal host namespace. If the bad guy gets your container, he can't effect much outside the container.
+Docker implements user namespaces (sometimes called "userns") as a security measure. It allows applications within containers to be "jailed" in a way that limits their effects outside the container. In particular, namespaces can be used to segregate the host's superuser (`root` whose UID is always 0) from the container's superuser. Namespaces remap the UID:GID inside the container to different UID:GID outside the container. This means the container's `root` superuser (UID 0) is mapped to a non-privileged user outside the container. Because the normal namespace mapping generates container UID's and GID's above 65365, they are mapped out of the normal host namespace. If the bad guy gets your container, he can't effect much outside the container.
 
 Note: The page assumes you are using Docker 19.03.8 / 1.13.1 on Ubuntu 18.04 LTS to host your Docker containers. The Ubuntu OS can be on the host system, in a VM, or on a server. If you use something else as your host, say CentOS 7, your mileage may vary.
 
@@ -8,13 +8,13 @@ Note: The page assumes you are using Docker 19.03.8 / 1.13.1 on Ubuntu 18.04 LTS
 
 Like everything in life, user namespaces have their limitations. The primary limitation impacting our project has to do with mounted volumes.
 
-We use the toolset container to build our system. The container is launched with the user's repository mapped into the container. That means the container can "see" the user's repository. It also allows the container to write files (object files, binaries, libraries, etc.) back into the repository in the host's file system. With namespaces turned on, the UID:GID of "user" inside the container does not match the UID:GID on the host system. This means the container cannot write files into the repository in the host filesystem.
+We use the `toolset` container to build our system. The container is launched with the user's repository mapped into the container. That means the container can "see" the user's repository. It also allows the container to write files (object files, binaries, libraries, etc.) back into the repository in the host's file system. With namespaces turned on, the UID:GID of `user` inside the container does not match the UID:GID on the host system. This means the container cannot write files into the repository in the host filesystem.
 
 # Enabling User Namespaces
 
 To enable user namespaces, there are a few configuration things you need to do.
 
-1. Add an userns-remap  entry to the Docker daemon config file located at /etc/docker/daemon.json . Replace user  with the user ID the docker containers map to or use default  to get the Docker system default account.
+1. Add an `userns-remap`  entry to the Docker daemon config file located at `/etc/docker/daemon.json`. Replace user  with the user ID the docker containers map to or use default  to get the Docker system default account.
 
 ```Bash
 {
@@ -23,7 +23,7 @@ To enable user namespaces, there are a few configuration things you need to do.
 }
 ```
 
-2. Configure the entries in /etc/subuid and /etc/subgid . Each entry is a triple containing a string and two integers of the form user-id-name:starting-id-number:max-user-ids . For example, user:100000:65536 .
+2. Configure the entries in `/etc/subuid` and `/etc/subgid`. Each entry is a triple containing a string and two integers of the form user-id-name:starting-id-number:max-user-ids . For example, `user:100000:65536`.
 
 3. Restart the Docker daemon using the following.
 
