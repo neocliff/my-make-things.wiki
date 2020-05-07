@@ -40,4 +40,8 @@ $ podman  run -it  --rm docker.io/library/alpine /bin/sh
 / #
 ```
 
-At this point, you have a `root` command prompt inside the Apline container.
+At this point, you have a `root` command prompt inside the Alpine container.
+
+# Building a Container from Dockerfile with `podman`
+
+# Running a Container
