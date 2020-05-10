@@ -1,3 +1,5 @@
+Podman is a container management utility developed by Red Hat. It is intended to be a drop-in replacement for Docker's command-line interface (`docker-cli`). `podman` uses your existing Dockerfile's to build containers.This page has instructions for using the `podman` utility to build, launch, and manage containers.
+
 # Installing `podman`
 
 I followed the instructions from [here](https://computingforgeeks.com/how-to-install-podman-on-ubuntu/). I have included just the steps to install `podman` from the write-up. The source page has additional information that is worth reading. So, in short, do the following:
@@ -42,6 +44,18 @@ $ podman  run -it  --rm docker.io/library/alpine /bin/sh
 
 At this point, you have a `root` command prompt inside the Alpine container.
 
-# Building a Container from Dockerfile with `podman`
+# Building a Container from a Dockerfile with `podman`
+
+The command-line you would use to build the container with `docker` can be used with `podman`.
+
+```Bash
+$ podman build --file path/to/Dockerfile --tag your-tag:version path/to/context
+```
+
+Assuming you have this repo cloned...
+
+```Bash
+$ podman build --file Dockerfile -- your_tag:v001 .
+```
 
 # Running a Container
